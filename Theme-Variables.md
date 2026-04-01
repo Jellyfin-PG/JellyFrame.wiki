@@ -91,7 +91,7 @@ Color picker. Accepts hex (`#00a4dc`), rgb, rgba, hsl, and hsla. With `"allowGra
 
 ### `boolean`
 
-Toggle switch in the configuration dialog. Used exclusively to control [addon loading](addons.md). Boolean vars are not emitted as CSS custom properties and their `{{KEY}}` substitution resolves to `"true"` or `"false"` (or custom `trueValue`/`falseValue` if defined).
+Toggle switch in the configuration dialog. Used exclusively to control [addon loading](Theme-Addons). Boolean vars are not emitted as CSS custom properties and their `{{KEY}}` substitution resolves to `"true"` or `"false"` (or custom `trueValue`/`falseValue` if defined).
 
 ```json
 { "key": "ENABLE_BLUR", "type": "boolean", "default": "false" }

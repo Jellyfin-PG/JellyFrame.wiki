@@ -73,13 +73,13 @@ JellyFrame topologically sorts all server mods before loading. If `other-mod-id`
 
 See the individual surface pages:
 
-- [`jf.routes`](api/jf.routes.md)
-- [`jf.jellyfin`](api/jf.jellyfin.md)
-- [`jf.store` and `jf.userStore`](api/jf.store.md)
-- [`jf.cache`](api/jf.cache.md)
-- [`jf.http`](api/jf.http.md)
-- [`jf.scheduler`](api/jf.scheduler.md)
-- [`jf.bus`](api/jf.bus.md)
-- [`jf.webhooks`](api/jf.webhooks.md)
-- [`jf.rpc`](api/jf.rpc.md)
-- [`jf.log`](api/jf.log.md)
+- [`jf.routes`](API-jf.routes)
+- [`jf.jellyfin`](API-jf.jellyfin)
+- [`jf.store` and `jf.userStore`](API-jf.store)
+- [`jf.cache`](API-jf.cache)
+- [`jf.http`](API-jf.http)
+- [`jf.scheduler`](API-jf.scheduler)
+- [`jf.bus`](API-jf.bus)
+- [`jf.webhooks`](API-jf.webhooks)
+- [`jf.rpc`](API-jf.rpc)
+- [`jf.log`](API-jf.log)
