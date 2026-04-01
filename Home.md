@@ -56,14 +56,14 @@ If you want to build your own mods or themes, the full creator documentation is 
 
 It covers:
 
-- [Mod overview and manifest reference](docs/mods/overview.md)
-- [Client CSS and browser JS](docs/mods/client-mods.md)
-- [Server mods and the full `jf` API](docs/mods/server-mods.md)
+- [Mod overview and manifest reference](mods/overview)
+- [Client CSS and browser JS](mods/client-mods)
+- [Server mods and the full `jf` API](mods/server-mods)
 - [Permissions](docs/mods/permissions.md)
-- [Theme overview and manifest reference](docs/themes/overview.md)
-- [Theme variables and addons](docs/themes/addons.md)
-- [Hosting and versioning](docs/publishing/hosting.md)
-- [Examples](docs/examples/)
+- [Theme overview and manifest reference](themes/overview)
+- [Theme variables and addons](themes/addons)
+- [Hosting and versioning](publishing/hosting)
+- [Examples](examples/)
 
 ---
 
