@@ -52,7 +52,7 @@ Use **Purge** if a mod or theme update isn't appearing after you save. Caches ar
 
 ## For creators
 
-If you want to build your own mods or themes, the full creator documentation is in [`Creator.md`](Creator.md).
+If you want to build your own mods or themes, the full creator documentation is in [`Creators`](Creators).
 
 It covers:
 
