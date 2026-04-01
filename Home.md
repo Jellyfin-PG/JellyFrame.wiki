@@ -13,7 +13,7 @@ JellyFrame requires the **File Transformation** plugin. Install both from the sa
 Open your Jellyfin dashboard, go to **Administration → Plugins → Repositories**, click **Add**, and enter:
 
 ```
-https://raw.githubusercontent.com/Jellyfin-PG/JellyFrame/main/manifest.json
+https://cdn.jsdelivr.net/gh/Jellyfin-PG/Repository@main/manifest.json
 ```
 
 **Step 2 — Install File Transformation**
