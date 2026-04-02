@@ -1,100 +1,78 @@
-# Theme Manifest Reference
-
-Your `themes.json` is an array of theme entry objects.
-
-## Full example
-
-```json
-{
-  "id": "my-dark-theme",
-  "name": "My Dark Theme",
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Theme Manifest Reference</h1>
+<p>Your <code>themes.json</code> is an array of theme entry objects. Each entry describes one theme.</p>
+<h2>Full example</h2>
+<pre><code class="language-json">{
+  "id": "my-theme",
+  "name": "My Theme",
   "author": "yourname",
-  "description": "A clean dark theme with configurable accent color.",
+  "description": "A clean dark theme with customisable accent colour.",
   "version": "1.0.0",
   "jellyfin": "10.10+",
   "tags": ["dark", "minimal"],
-  "previewUrl": "https://cdn.example.com/my-dark-theme/preview.png",
-  "sourceUrl": "https://github.com/yourname/my-dark-theme",
-  "cssUrl": "https://cdn.example.com/my-dark-theme/theme.css",
+  "previewUrl": "https://cdn.example.com/my-theme/preview.png",
+  "sourceUrl": "https://github.com/yourname/my-theme",
+  "cssUrl": "https://cdn.example.com/my-theme/theme.css",
+  "preconnect": [
+    "https://fonts.googleapis.com",
+    "https://fonts.gstatic.com"
+  ],
   "vars": [
     {
-      "key": "ACCENT_COLOR",
-      "name": "Accent Color",
-      "description": "Highlights, buttons, and active indicators.",
+      "key": "ACCENT",
+      "name": "Accent Colour",
+      "description": "Primary highlight colour used throughout the UI.",
       "type": "color",
       "default": "#00a4dc"
     },
     {
-      "key": "CARD_RADIUS",
-      "name": "Card Radius",
-      "description": "Corner radius on media cards.",
-      "type": "text",
-      "default": "6px"
-    },
-    {
-      "key": "ENABLE_BLUR",
-      "name": "Frosted Glass",
-      "description": "Adds blur effects to dialogs and drawers.",
+      "key": "BLUR_ENABLED",
+      "name": "Enable Blur Effects",
+      "description": "Applies backdrop blur to overlays and drawers.",
       "type": "boolean",
       "default": "false"
     }
   ],
   "addons": [
     {
-      "id": "blur-addon",
-      "name": "Frosted Glass",
-      "description": "Backdrop blur on overlays and the navigation drawer.",
-      "cssUrl": "https://cdn.example.com/my-dark-theme/addon-blur.css",
-      "triggerVar": "ENABLE_BLUR"
+      "id": "blur",
+      "name": "Blur Effects",
+      "description": "Adds backdrop blur to overlays and the main drawer.",
+      "cssUrl": "https://cdn.example.com/my-theme/addon-blur.css",
+      "triggerVar": "BLUR_ENABLED"
     }
   ]
 }
-```
+</code></pre>
+<h2>Field reference</h2>
 
-## Field reference
+Field | Type | Required | Description
+-- | -- | -- | --
+id | string | ✓ | Unique slug. Lowercase, hyphens only. Changing this creates a brand-new theme.
+name | string | ✓ | Display name shown in the theme gallery.
+author | string |   | Your name or handle.
+description | string |   | One or two sentences shown on the theme card.
+version | string | ✓ | Any string. Changing this busts the server-side cache and forces a fresh download. Use SemVer (1.0.0) or a date. Do not use "latest".
+jellyfin | string |   | Minimum Jellyfin version e.g. "10.10+". Informational only — not enforced.
+tags | string[] |   | Used for filtering in the theme gallery.
+previewUrl | string |   | Image shown on the theme card.
+sourceUrl | string |   | Link to your source code.
+cssUrl | string | ✓ | URL to the base CSS file for the theme.
+preconnect | string[] |   | Origins to preconnect to on page load. See below. Optional.
+vars | ThemeVar[] |   | User-configurable variables. See below.
+addons | ThemeAddon[] |   | Optional extra stylesheets. See below.
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `id` | string | ✓ | Unique slug. Lowercase, hyphens only. |
-| `name` | string | ✓ | Display name. |
-| `author` | string | | Your name or handle. |
-| `description` | string | | One or two sentences. |
-| `version` | string | ✓ | Any string. **Changing this busts the cache.** |
-| `jellyfin` | string | | Minimum Jellyfin version e.g. `"10.10+"`. Informational only. |
-| `tags` | string[] | | Used for filtering in the Marketplace. |
-| `previewUrl` | string | | Screenshot shown on the theme card. |
-| `sourceUrl` | string | | Link to source code. |
-| `cssUrl` | string | ✓ | URL to the base CSS stylesheet. |
-| `vars` | ThemeVar[] | | User-configurable variables. |
-| `addons` | ThemeAddon[] | | Optional addon stylesheets. |
 
-## ThemeVar fields
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `key` | string | ✓ | `SCREAMING_SNAKE_CASE`. Used as `{{KEY}}` in CSS. |
-| `name` | string | ✓ | Label in the configuration dialog. |
-| `description` | string | | Helper text below the input. |
-| `type` | string | | `"text"` (default), `"number"`, `"color"`, `"boolean"`. |
-| `default` | string | | Default value. Always a string. |
-| `allowGradient` | boolean | | `color` type only. Allows gradient syntax. |
-
-## ThemeAddon fields
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `id` | string | ✓ | Unique slug within the theme. |
-| `name` | string | ✓ | Label shown in the configuration dialog toggle. |
-| `description` | string | | Helper text next to the toggle. |
-| `cssUrl` | string | ✓ | URL to the addon CSS file. |
-| `triggerVar` | string | | Key of a `boolean` ThemeVar. Addon is loaded when that var is `"true"`. If omitted, the addon is always loaded. |
-
-## Caching
-
-Theme CSS is cached at:
-```
-{dataDir}/JellyFrame/themes/{id}__{version}__base__{varsHash}.css
-{dataDir}/JellyFrame/themes/{id}--{addonId}__{version}__addon__{varsHash}.css
-```
-
-Changing `version` invalidates everything. Changing var values invalidates only the compiled (hash-keyed) files, which are regenerated from the already-cached raw source.
+<p>Addons are appended to the compiled output after the base sheet, in manifest order. They receive the same <code>{{KEY}}</code> variable substitution as the base sheet.</p>
+<h2>Caching and invalidation</h2>
+<p>JellyFrame caches the compiled theme CSS on disk. The cache key includes the theme version and a hash of the current var values:</p>
+<pre><code>{id}__{version}__css__{varsHash}.css
+</code></pre>
+<ul>
+<li>Changing <code>version</code> invalidates all cached files for the theme.</li>
+<li>Changing a var value updates the vars hash and invalidates only the compiled files.</li>
+<li>The <code>?v={hash}</code> query string on the injected <code>&lt;link&gt;</code> tag changes automatically when vars change, busting the browser cache too.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html>
