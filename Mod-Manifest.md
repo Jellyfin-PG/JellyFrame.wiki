@@ -148,7 +148,7 @@ Your `mods.json` is an array of mod entry objects. Each entry describes one mod.
 | `cssUrl` | string | | URL to a CSS file injected into every Jellyfin page. |
 | `jsUrl` | string | | URL to a JS file injected into every Jellyfin page (browser context). |
 | `serverJs` | string | | URL to a server-side JS file run inside Jellyfin via Jint. |
-| `permissions` | string[] | | Required permissions for `serverJs`. See [[Permissions](https://claude.ai/chat/permissions.md)](permissions.md). Ignored if there is no `serverJs`. |
+| `permissions` | string[] | | Required permissions for `serverJs`. See [Permissions](permissions). Ignored if there is no `serverJs`. |
 | `requires` | string[] | | IDs of other mods that must be enabled and loaded before this one. |
 | `preconnect` | string[] | | Origins to preconnect to on page load. See below. **Optional.** |
 | `vars` | VarDef[] | | User-configurable variables. See below. |
