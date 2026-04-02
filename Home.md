@@ -50,7 +50,7 @@ Only one theme can be active at a time. The active theme loads first, then mods 
 
 ## Cache management
 
-- **Mods** → Dashboard → Mods → Settings → Resource Cache
+- **Mods** → Dashboard → Mods → Settings → Mod Cache
 - **Themes** → Dashboard → Themes → Settings → Theme Cache
 
 Use **Purge** if an update isn't appearing. Caches also invalidate automatically when a mod or theme bumps its `version` field.
